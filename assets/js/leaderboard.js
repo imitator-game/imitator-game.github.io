@@ -404,7 +404,19 @@
     return "<tr>" + row1 + "</tr><tr>" + row2 + "</tr>";
   }
 
+  var agenticSort = { key: "seen", dir: -1 };
+  var AGENTIC_SIM_COLS = [
+    { key: "short", label: "Model", sortable: false },
+    { key: "fam", label: "Paradigm", sortable: false },
+    { key: "src", label: "Source", sortable: false },
+    { key: "seen", label: "Seen tasks SR" },
+    { key: "seenSub", label: "Seen tasks Sub-SR" },
+    { key: "unseen", label: "Unseen tasks SR" },
+    { key: "unseenSub", label: "Unseen tasks Sub-SR" }
+  ];
+
   function agenticCell(v) {
+    if (v == null) return '<span class="lbt-num">—</span>';
     return '<span class="lbt-num"><span class="lbt-bar"><span class="lbt-bar-fill" style="width:' + Math.max(2, Math.round(v * 100)) + '%;background:var(--fig-agentic)"></span></span>' + pct(v) + '</span>';
   }
 
@@ -422,8 +434,21 @@
     if (standardHeading) standardHeading.style.display = visible ? "" : "none";
     if (!visible || !head || !body) return;
     if (board === "sim") {
-      head.innerHTML = '<tr><th class="lbt-rank-h">#</th><th class="lbt-th" style="color:var(--fig-agentic)">Model</th><th class="lbt-th" style="color:var(--fig-agentic)">Seen tasks · zero-shot SR</th><th class="lbt-th" style="color:var(--fig-agentic)">Seen tasks · zero-shot Sub-SR</th><th class="lbt-th" style="color:var(--fig-agentic)">Unseen tasks · zero-shot SR</th><th class="lbt-th" style="color:var(--fig-agentic)">Unseen tasks · zero-shot Sub-SR</th></tr>';
-      body.innerHTML = A.models.filter(function (m) { return m.short.toLowerCase().indexOf(state.search.trim().toLowerCase()) !== -1; }).map(function (m, i) { return '<tr><td class="lbt-rank">' + (i + 1) + '</td><td><span class="lbt-name"><span class="lbt-dot" style="background:var(--fig-agentic)"></span>' + esc(m.short) + ' <span class="lbt-fam" style="color:var(--fig-agentic)">Agentic</span></span></td><td>' + agenticCell(m.seen) + '</td><td>' + agenticCell(m.seenSub) + '</td><td>' + agenticCell(m.unseen) + '</td><td>' + agenticCell(m.unseenSub) + '</td></tr>'; }).join("");
+      head.innerHTML = '<tr><th class="lbt-rank-h">#</th>' + AGENTIC_SIM_COLS.map(function (col) {
+        var sortable = col.sortable !== false;
+        var active = sortable && agenticSort.key === col.key;
+        return '<th class="lbt-th' + (sortable ? ' lbt-th-btn' : '') + (active ? ' is-active' : '') + '" data-key="' + col.key + '" data-sortable="' + sortable + '"' + (sortable ? ' aria-sort="' + (active ? (agenticSort.dir === -1 ? 'descending' : 'ascending') : 'none') + '"' : '') + '>' + esc(col.label) + (active ? (agenticSort.dir === -1 ? ' ↓' : ' ↑') : '') + '</th>';
+      }).join('') + '</tr>';
+      var models = A.models.filter(function (m) { return m.short.toLowerCase().indexOf(state.search.trim().toLowerCase()) !== -1; }).slice().sort(function (a, b) {
+        var av = a[agenticSort.key], bv = b[agenticSort.key];
+        if (av == null) return bv == null ? 0 : 1;
+        if (bv == null) return -1;
+        return (av - bv) * agenticSort.dir;
+      });
+      body.innerHTML = models.map(function (m, i) {
+        var row = { model: m.short, fam: m.fam, src: "sim" };
+        return '<tr><td class="lbt-rank">' + (i + 1) + '</td><td>' + cellHTML(row, { type: "name" }) + '</td><td>' + cellHTML(row, { type: "fam" }) + '</td><td>' + cellHTML(row, { type: "src" }) + '</td><td>' + agenticCell(m.seen) + '</td><td>' + agenticCell(m.seenSub) + '</td><td>' + agenticCell(m.unseen) + '</td><td>' + agenticCell(m.unseenSub) + '</td></tr>';
+      }).join("");
       return;
     }
     var cols = [{ key: "task", label: "Task", type: "taskname", sortable: false }];
@@ -639,6 +664,17 @@
   }
 
   function wire() {
+    var agenticHead = document.getElementById("lb-agentic-head");
+    if (agenticHead) {
+      agenticHead.addEventListener("click", function (e) {
+        if (state.board !== "sim") return;
+        var th = e.target.closest("th");
+        if (!th || th.dataset.sortable !== "true") return;
+        if (agenticSort.key === th.dataset.key) agenticSort.dir *= -1;
+        else { agenticSort.key = th.dataset.key; agenticSort.dir = -1; }
+        renderAgentic("sim");
+      });
+    }
     document.querySelectorAll(".lb-tab").forEach(function (b) {
       b.addEventListener("click", function () { switchBoard(b.dataset.board); });
     });
