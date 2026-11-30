@@ -43,7 +43,6 @@
     { key: "fam",     label: "Paradigm",    type: "fam",   sortable: false },
     { key: "src",     label: "Source",      type: "src",   sortable: false },
     { key: "seen",    label: "Seen SR",     type: "pct" },
-    { key: "seenSub", label: "Seen Sub-SR", type: "pct" },
     { key: "zs",      label: "Zero-shot SR",type: "pct" },
     { key: "scr",     label: "Scratch SR",  type: "pct" },
     { key: "pft",     label: "P+FT SR",     type: "pct" },
@@ -410,9 +409,7 @@
     { key: "fam", label: "Paradigm", sortable: false },
     { key: "src", label: "Source", sortable: false },
     { key: "seen", label: "Seen tasks SR" },
-    { key: "seenSub", label: "Seen tasks Sub-SR" },
-    { key: "unseen", label: "Unseen tasks SR" },
-    { key: "unseenSub", label: "Unseen tasks Sub-SR" }
+    { key: "unseen", label: "Unseen tasks SR" }
   ];
 
   function agenticCell(v) {
@@ -447,7 +444,7 @@
       });
       body.innerHTML = models.map(function (m, i) {
         var row = { model: m.short, fam: m.fam, src: "sim" };
-        return '<tr><td class="lbt-rank">' + (i + 1) + '</td><td>' + cellHTML(row, { type: "name" }) + '</td><td>' + cellHTML(row, { type: "fam" }) + '</td><td>' + cellHTML(row, { type: "src" }) + '</td><td>' + agenticCell(m.seen) + '</td><td>' + agenticCell(m.seenSub) + '</td><td>' + agenticCell(m.unseen) + '</td><td>' + agenticCell(m.unseenSub) + '</td></tr>';
+        return '<tr><td class="lbt-rank">' + (i + 1) + '</td><td>' + cellHTML(row, { type: "name" }) + '</td><td>' + cellHTML(row, { type: "fam" }) + '</td><td>' + cellHTML(row, { type: "src" }) + '</td><td>' + agenticCell(m.seen) + '</td><td>' + agenticCell(m.unseen) + '</td></tr>';
       }).join("");
       return;
     }
