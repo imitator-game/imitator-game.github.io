@@ -1,5 +1,5 @@
 window.ASTRA_DATA = {
-  models: [{ key: "gpt_astra", fam: "Agentic", short: "GPT-Astra", seen: .44, unseen: .68, seenSub: .6463833026401701, unseenSub: .7082049272092988 }],
+  models: [{ key: "gpt_astra", fam: "Agentic", short: "GPT-Astra", seen: .44, unseen: .68, seenSub: .65285888357088, unseenSub: .7082049272092988 }],
   tasks: [
     { key: "TwoRobotStirSpoon", short: "Stir with spoon", seen: true, sr: { gpt_astra: [.4, 1, .8, .6] } },
     { key: "TwoRobotPlacePlateRack", short: "Place plate rack", seen: true, sr: { gpt_astra: [.2, .4, .6, .4] } },
@@ -13,7 +13,7 @@ window.ASTRA_DATA = {
     { key: "TwoRobotFoldBox", short: "Fold box", seen: false, sr: { gpt_astra: [.6, .6, .8, .6] } }
   ],
   sub: {
-    TwoRobotStirSpoon: { gpt_astra: [.8007014483213425, 1, .9798349976539612, .6596969187259674] },
+    TwoRobotStirSpoon: { gpt_astra: [.8007014483213425, 1, .9798349976539612, .7892085373401642] },
     TwoRobotPlacePlateRack: { gpt_astra: [.5387382507324219, .5731992959976197, .699538791179657, .4877576470375061] },
     TwoRobotPlaceFileFolder: { gpt_astra: [.4665115028619766, .5820577323436738, .4547623362392187, .5981813907623291] },
     TwoRobotFoldTowel: { gpt_astra: [.9094571828842163, .4146309107542038, .3431631654500961, .598570990562439] },
